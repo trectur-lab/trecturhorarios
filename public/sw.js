@@ -1,26 +1,14 @@
-// Kill-switch service worker.
-// Substitui o service worker antigo do app: apaga apenas os caches criados por ele,
-// recarrega as abas abertas e se desregistra do aparelho.
-
-function isWorkboxCacheForThisRegistration(name) {
-  const hasWorkboxBucket = /(^|-)precache-v\d+-|(^|-)runtime-|(^|-)googleAnalytics-/.test(name);
-  return hasWorkboxBucket && name.endsWith(self.registration.scope);
-}
-
 self.addEventListener("install", () => self.skipWaiting());
 
 self.addEventListener("activate", (event) =>
   event.waitUntil(
     (async () => {
       try {
-        const cacheNames = await caches.keys();
-        const appCacheNames = cacheNames.filter(
-          (name) => isWorkboxCacheForThisRegistration(name) || name === "html-navigations",
-        );
-        await Promise.allSettled(appCacheNames.map((name) => caches.delete(name)));
+        const keys = await caches.keys();
+        await Promise.allSettled(keys.map((k) => caches.delete(k)));
         await self.clients.claim();
-        const windowClients = await self.clients.matchAll({ type: "window" });
-        await Promise.allSettled(windowClients.map((client) => client.navigate(client.url)));
+        const clients = await self.clients.matchAll({ type: "window" });
+        await Promise.allSettled(clients.map((c) => c.navigate(c.url)));
       } finally {
         await self.registration.unregister();
       }
