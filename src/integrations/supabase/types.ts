@@ -27,6 +27,7 @@ export type Database = {
           updated_at: string
           via: string | null
         }
+        ComputedFields: never
         Insert: {
           cor?: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           obs: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bus_line_id: number
           created_at?: string
@@ -115,6 +117,7 @@ export type Database = {
           target_hora: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           bus_line_id: number
@@ -180,6 +183,7 @@ export type Database = {
           username: string | null
           usuario: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_url?: string
           created_at?: string
@@ -219,6 +223,7 @@ export type Database = {
           override: string | null
           special_date_id: string
         }
+        ComputedFields: never
         Insert: {
           bus_line_id: number
           created_at?: string
@@ -261,6 +266,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -286,6 +292,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -305,7 +312,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      apply_due_scheduled_changes: { Args: never; Returns: number }
+      apply_due_scheduled_changes: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       apply_scheduled_change: { Args: { _id: string }; Returns: boolean }
       has_role: {
         Args: {
